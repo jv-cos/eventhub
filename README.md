@@ -52,12 +52,11 @@ A versão de produção serve os arquivos compilados e a API pelo mesmo servidor
 
 ## Decisões e limites
 
-- A versão original foi hospedada em ChatGPT Sites, com Workers e D1. Para tornar o código reproduzível fora da hospedagem original, esta edição usa Node.js e SQLite local.
+- A arquitetura utiliza Node.js e SQLite, priorizando portabilidade, simplicidade de implantação e reprodutibilidade em ambientes locais.
 - A identidade é vinculada ao convite; quem possui o token consegue atuar como aquele participante. Os tokens não são senhas de usuário e não são transmitidos por parâmetros de consulta.
 - A votação é confidencial na interface, não criptograficamente anônima: o banco mantém a identidade do eleitor para aplicar unicidade. A apuração publicada é calculada diretamente dos votos; não há ajuste manual dos vencedores.
 - O SQLite e o backend síncrono serializam as operações dentro de um único processo. Escala horizontal, auditoria externa, testes E2E de navegador e rate limiting são melhorias futuras.
 - As questões e os participantes desta edição são fictícios; não há dados ou credenciais do evento real.
-- Desenvolvimento assistido por IA, com adaptação e validação técnica para a edição de portfólio.
 
 ## Estrutura
 - `src/` — interface React responsiva
